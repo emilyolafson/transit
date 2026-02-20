@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NYC Transit Routes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>NYC Transit Routes</h1>
+  </header>
+
+  <main>
+    <!-- Search Bar -->
+    <section class="search-bar">
+      <div class="search-inputs">
+        <div class="input-group">
+          <label for="from-input">From</label>
+          <input type="text" id="from-input" placeholder="Station or address..." autocomplete="off">
+        </div>
+        <button class="swap-btn" id="swap-btn" aria-label="Swap origin and destination">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/>
+          </svg>
+        </button>
+        <div class="input-group">
+          <label for="to-input">To</label>
+          <input type="text" id="to-input" placeholder="Station or address..." autocomplete="off">
+        </div>
+      </div>
+
+      <div class="time-controls">
+        <div class="mode-toggle">
+          <button class="mode-btn active" data-mode="depart">Depart at</button>
+          <button class="mode-btn" data-mode="arrive">Arrive by</button>
+        </div>
+        <input type="time" id="time-input" value="16:00">
+        <div class="buffer-group">
+          <label for="buffer-select">Buffer</label>
+          <select id="buffer-select">
+            <option value="5">± 5 min</option>
+            <option value="10">± 10 min</option>
+            <option value="15" selected>± 15 min</option>
+            <option value="20">± 20 min</option>
+          </select>
+        </div>
+        <button class="search-btn" id="search-btn">Find Routes</button>
+      </div>
+    </section>
+
+    <!-- Legend -->
+    <div class="legend" id="legend">
+      <span class="legend-item"><span class="legend-swatch legend-train"></span> Subway line</span>
+      <span class="legend-item"><span class="legend-swatch legend-walk"></span> <span id="legend-walk-icon">🚶</span> Walking</span>
+      <span class="legend-item"><span class="legend-swatch legend-transfer"></span> 🕐 Transfer / waiting</span>
+      <span class="legend-item"><span class="legend-ref-line"></span> Target time</span>
+      <span class="legend-item legend-weather" id="legend-weather"></span>
+    </div>
+
+    <!-- Results: side-by-side layout -->
+    <section class="results" id="results">
+      <div class="results-layout">
+        <!-- Horizontal Path Visualizations (left, 2/3) -->
+        <div class="paths-section" id="paths-section">
+          <div class="paths-scroll" id="paths-scroll">
+            <!-- All route path rows rendered here by JS -->
+          </div>
+        </div>
+
+        <!-- Route Cards (right, 1/3) -->
+        <div class="cards-section">
+          <div class="route-cards" id="route-cards">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

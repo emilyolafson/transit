@@ -1,0 +1,712 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --text: #1a1a2e;
+  --text-secondary: #6b7280;
+  --border: #e2e5ea;
+  --primary: #0052cc;
+  --primary-hover: #003d99;
+  --accent: #00a651;
+  --walk: #6b7280;
+  --transfer: #9ca3af;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ===== Header ===== */
+.app-header {
+  background: var(--primary);
+  color: #fff;
+  padding: 16px 24px;
+}
+
+.app-header h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ===== Main ===== */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 16px 60px;
+}
+
+/* ===== Search Bar ===== */
+.search-bar {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+}
+
+.search-inputs {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.input-group {
+  flex: 1;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--bg);
+  transition: border-color 0.15s;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.12);
+}
+
+.swap-btn {
+  width: 40px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  transition: background 0.15s, color 0.15s;
+}
+
+.swap-btn:hover {
+  background: var(--bg);
+  color: var(--primary);
+}
+
+/* ===== Time Controls ===== */
+.time-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mode-toggle {
+  display: flex;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mode-btn {
+  height: 44px;
+  padding: 0 16px;
+  border: none;
+  background: var(--bg);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.mode-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.mode-btn:not(.active):hover {
+  background: var(--border);
+}
+
+#time-input {
+  height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--bg);
+  min-width: 130px;
+}
+
+#time-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.12);
+}
+
+.buffer-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.buffer-group label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.buffer-group select {
+  height: 44px;
+  padding: 0 10px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: var(--text);
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.buffer-group select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.search-btn {
+  height: 44px;
+  padding: 0 24px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.search-btn:hover {
+  background: var(--primary-hover);
+}
+
+/* ===== Legend ===== */
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 8px 16px;
+  margin-bottom: 12px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 28px;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.legend-train {
+  background: var(--primary);
+}
+
+.legend-walk {
+  background: #d1d5db;
+  background-image: repeating-linear-gradient(
+    90deg, transparent, transparent 4px,
+    rgba(255,255,255,0.6) 4px, rgba(255,255,255,0.6) 8px
+  );
+}
+
+.legend-transfer {
+  background: #e5e7eb;
+}
+
+.legend-ref-line {
+  display: inline-block;
+  width: 20px;
+  height: 0;
+  border-top: 2px dashed var(--primary);
+  opacity: 0.5;
+}
+
+.legend-weather {
+  font-size: 0.73rem;
+}
+
+/* ===== Results ===== */
+.results {
+  display: none;
+}
+
+.results.visible {
+  display: block;
+}
+
+/* Side-by-side layout: paths 2/3, cards 1/3 */
+.results-layout {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+/* ===== Paths Section (left, 2/3) ===== */
+.paths-section {
+  flex: 2;
+  min-width: 0;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 20px 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.paths-scroll {
+  min-width: 500px;
+  position: relative;
+}
+
+/* ===== Cards Section (right, 1/3) ===== */
+.cards-section {
+  flex: 1;
+  min-width: 240px;
+}
+
+/* ===== Time Axis ===== */
+.time-axis {
+  position: relative;
+  height: 28px;
+  margin-left: 90px;
+  margin-bottom: 2px;
+}
+
+.time-axis-tick {
+  position: absolute;
+  bottom: 4px;
+  transform: translateX(-50%);
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* The target time tick is styled specially */
+.time-axis-tick.target-tick {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 0.66rem;
+}
+
+/* Thin line at the bottom of the axis */
+.time-axis::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ===== Path Row ===== */
+.path-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s;
+}
+
+.path-row:hover {
+  background: rgba(0, 82, 204, 0.03);
+}
+
+.path-row.selected {
+  background: rgba(0, 82, 204, 0.06);
+}
+
+.path-row + .path-row {
+  margin-top: 2px;
+}
+
+/* Left label */
+.path-row-label {
+  flex-shrink: 0;
+  width: 80px;
+  text-align: right;
+}
+
+.path-row-label__duration {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Track area — contains absolutely positioned segments */
+.path-row-track {
+  flex: 1;
+  position: relative;
+  height: 52px;
+}
+
+/* Segment bars — absolutely positioned on time axis */
+.seg-bar {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 10px;
+  border-radius: 5px;
+  min-width: 4px;
+}
+
+.seg-bar.walk {
+  background: #d1d5db;
+  background-image: repeating-linear-gradient(
+    90deg, transparent, transparent 4px,
+    rgba(255,255,255,0.6) 4px, rgba(255,255,255,0.6) 8px
+  );
+}
+
+.seg-bar.transfer {
+  background: #e5e7eb;
+}
+
+/* Train badge above segment */
+.seg-badge {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translate(-50%, -100%);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.seg-badge .line-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.seg-badge .seg-dur {
+  font-size: 0.62rem;
+  color: var(--text-secondary);
+}
+
+.seg-badge .seg-emoji {
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+/* Dots on the track */
+.track-dot {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2.5px solid var(--text);
+  z-index: 3;
+}
+
+.track-dot.dest-dot {
+  border-color: #00933c;
+  background: #00933c;
+}
+
+.track-dot.transfer-dot {
+  width: 9px;
+  height: 9px;
+  border-color: var(--transfer);
+  z-index: 2;
+}
+
+/* Time labels (depart / arrive) below track */
+.track-time-label {
+  position: absolute;
+  bottom: 0;
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.track-time-label.arrive-label {
+  color: #00933c;
+}
+
+/* ===== Reference Line ===== */
+/* The line only spans the route rows, not the axis area */
+.ref-line-wrapper {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ref-line-wrapper .ref-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  border-left: 2px dashed var(--primary);
+  opacity: 0.25;
+}
+
+/* ===== Route Cards ===== */
+.route-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.route-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  position: relative;
+}
+
+.route-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow);
+}
+
+.route-card.selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(0, 82, 204, 0.2);
+}
+
+.route-card__times {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.route-card__depart,
+.route-card__arrive {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.route-card__arrow {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.route-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.route-card__duration {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.route-card__buffer {
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.buffer-early {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.buffer-late {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.buffer-exact {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.route-card__lines {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.line-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.line-badge.walk-badge {
+  background: var(--walk);
+  width: auto;
+  border-radius: 12px;
+  padding: 0 8px;
+  font-weight: 500;
+  font-size: 0.68rem;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 768px) {
+  .results-layout {
+    flex-direction: column;
+  }
+
+  .paths-section {
+    flex: none;
+    width: 100%;
+  }
+
+  .cards-section {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  html {
+    font-size: 17px;
+  }
+
+  .app-header {
+    padding: 14px 16px;
+  }
+
+  main {
+    padding: 12px 10px 40px;
+  }
+
+  .search-bar {
+    padding: 16px;
+  }
+
+  .search-inputs {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .swap-btn {
+    align-self: center;
+    transform: rotate(90deg);
+  }
+
+  .time-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mode-toggle {
+    width: 100%;
+  }
+
+  .mode-btn {
+    flex: 1;
+  }
+
+  #time-input {
+    width: 100%;
+  }
+
+  .buffer-group {
+    width: 100%;
+  }
+
+  .buffer-group select {
+    width: 100%;
+  }
+
+  .search-btn {
+    width: 100%;
+  }
+
+  .paths-section {
+    padding: 16px 12px 10px;
+  }
+
+  .path-row-label {
+    width: 70px;
+  }
+
+  .time-axis {
+    margin-left: 80px;
+  }
+}
